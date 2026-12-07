@@ -9,14 +9,14 @@ pipeline {
         }
         stage('2. Build Docker Image') {
             steps {
-                sh 'docker build -t my-webapp:latest .'
+                sh 'docker build -t my-webapps:latest .'
             }
         }
         stage('3. Deploy Container') {
             steps {
-                sh 'docker stop webapp-container || true'
-                sh 'docker rm webapp-container || true'
-                sh 'docker run -d --name webapp-container -p 80:80 my-webapp:latest'
+                sh 'docker stop webapps-container || true'
+                sh 'docker rm webapps-container || true'
+                sh 'docker run -d --name webapps-container -p 80:80 my-webapps:latest'
             }
         }
     }
