@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('1. Checkout Code') {
             steps {
-                git branch: 'main', url: 'https://github.com'
+                git branch: 'main', url: 'https://github.com/sandhiyasandhiya1909-alt/aws-cicd-webapps.git'
             }
         }
         stage('2. Build Docker Image') {
